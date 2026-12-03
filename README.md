@@ -58,9 +58,9 @@ The frontend hooks are `wp_get_attachment_image_attributes` (checks the current 
 
 ## Compatibility and validation
 
-The original version 1.0.0 declares WordPress 5.0+, PHP 7.4+ and "Tested up to: 6.8" in its metadata. These are original declarations, not independently reproduced compatibility results.
+Version 1.0.0 declares WordPress 5.0+ and PHP 7.4+. The maintainer-requested metadata now specifies `Tested up to: 7.1.5`; this is a declared compatibility target, not an independently verified runtime test result.
 
-During repository preparation, the PHP file passed `php -l` and both JavaScript files passed `node --check`. The original four files were preserved byte-for-byte. WordPress activation, editor persistence, REST permissions and frontend rendering have not yet been tested in a live WordPress installation.
+During repository preparation, the PHP file passed `php -l` and both JavaScript files passed `node --check`. The original implementation was imported unchanged; the subsequent metadata update changes only attribution and documentation, not plugin logic. WordPress activation, editor persistence, REST permissions and frontend rendering have not yet been tested in a live WordPress installation.
 
 Custom post types also need the appropriate REST/editor and custom-fields support for Gutenberg metadata persistence. Themes rendering images outside standard thumbnail APIs may not apply the override. An explicitly empty decorative-image override is not supported by this version. The original thumbnail HTML replacement uses a regular expression; complex markup and literal replacement characters warrant regression testing.
 
@@ -68,4 +68,4 @@ Custom post types also need the appropriate REST/editor and custom-fields suppor
 
 GPL-2.0-or-later, as declared in the original plugin source and readme. See [GNU GPL v2](https://www.gnu.org/licenses/gpl-2.0.html).
 
-Portfolio repository maintained by [Josiah Chinedu Gerald](https://github.com/josiahking). Original author metadata and plugin version have been retained.
+Author and maintainer: [Josiah Chinedu Gerald](https://github.com/josiahking). Project home: [wp-featured-image-alt](https://github.com/josiahking/wp-featured-image-alt). Contributor identifier: `josiahking` (WordPress.org account ownership has not been verified). Plugin version remains 1.0.0.

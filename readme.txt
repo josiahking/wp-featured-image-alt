@@ -1,14 +1,14 @@
 === Featured Image Alt Text ===
-Contributors: customdev
-Tags: featured image, alt text, accessibility, seo, gutenberg, classic editor
+Contributors: josiahking
+Tags: featured image, alt text, accessibility, seo, gutenberg
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.1.5
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a custom "Featured Image Alt Text" field just below the Featured Image section. Works in both Classic Editor and Block Editor.
+Set unique featured image alt text per post or page without changing Media Library alt text. Supports Gutenberg and Classic Editor.
 
 == Description ==
 
@@ -40,6 +40,10 @@ The normal Media Library alt text (or the post title when the featured image is 
 = Does it work with block themes / Full Site Editing? =
 
 Yes. The filter runs on the frontend for both classic and block themes.
+
+== Compatibility note ==
+
+WordPress 7.1.5 is the declared compatibility target. Live compatibility testing against this version has not been independently verified during this metadata update.
 
 == Changelog ==
 

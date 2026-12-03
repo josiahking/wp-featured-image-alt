@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name: Featured Image Alt Text
- * Plugin URI:  https://example.com/featured-image-alt-text
+ * Plugin URI:  https://github.com/josiahking/wp-featured-image-alt
  * Description: Adds a custom "Featured Image Alt Text" field just below the Featured Image section. Works in both Classic Editor and Block Editor (Gutenberg). Allows unique alt text per post/page for the same media item.
  * Version:     1.0.0
- * Author:      Custom Development
+ * Author:      Josiah Chinedu Gerald
+ * Author URI:  https://github.com/josiahking
  * License:     GPL-2.0-or-later
  * Text Domain: featured-image-alt-text
  * Requires at least: 5.0
