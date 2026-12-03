@@ -1,35 +1,71 @@
 # Featured Image Alt Text
 
-A WordPress plugin for setting custom alternative text for the featured image of each post. It addresses the need for context-specific image descriptions when the same image is reused in different posts.
+A lightweight WordPress plugin for assigning context-specific alternative text to a post's featured image without modifying the image's default alt text in the Media Library.
 
-> **Repository status:** Original plugin source import is pending. This repository currently contains documentation only and is not yet an installable plugin.
+## Why this plugin?
 
-## Why per-post alt text?
+The same image can illustrate multiple articles, but its relevant description may differ depending on the surrounding content. This plugin stores the override on the individual post rather than the media attachment, allowing the image to be reused without duplicating uploads.
 
-WordPress stores an image's default alternative text on its Media Library attachment. That default may not be appropriate in every post where the image appears. A post-specific override allows the description to match the surrounding content, without requiring separate image uploads for different contexts.
+## Features
 
-For example, the same photograph of a person at a desk might need a different description in an article about remote work than in an article about ergonomic workspaces.
+- A dedicated **Featured Image Alt Text** panel in the Gutenberg document sidebar.
+- A Classic Editor meta box positioned below the Featured Image box using a small jQuery script.
+- Post-level storage for posts, pages and eligible custom post types supporting featured images.
+- Frontend overrides through WordPress image attribute and thumbnail HTML filters.
+- Fallback to existing WordPress/theme output when no non-empty override is set.
+- No external services or npm/Composer build steps.
 
-## Intended use
+## Installation
 
-- Set featured image alt text individually for each post.
-- Write meaningful descriptions based on the context of the post.
-- Support accessibility and descriptive image metadata without keyword stuffing.
+1. Download the repository ZIP from GitHub or clone the repository.
+2. Extract the plugin directory into `wp-content/plugins/` (or upload its ZIP through **Plugins → Add New → Upload Plugin**).
+3. Activate **Featured Image Alt Text** in the WordPress Plugins screen.
 
-Decorative images should have empty alternative text when appropriate. Meaningful images should have concise descriptions of their relevant content or function.
+The directory containing `featured-image-alt-text.php` must also contain the `js/` directory.
 
-## Installation and usage
+## Usage
 
-After the original plugin source is imported, install its ZIP using **Plugins → Add New → Upload Plugin** in WordPress and activate it. Detailed instructions for setting a post-specific value, fallback behaviour, supported post types and compatibility will be documented after inspecting the actual implementation.
+1. Edit a post or page and select its featured image.
+2. Find the **Featured Image Alt Text** panel in the document sidebar (Gutenberg), or the meta box below Featured Image (Classic Editor).
+3. Enter a concise, meaningful description appropriate to the post.
+4. Save or update the post and inspect the featured image's frontend HTML.
 
-## Validation and compatibility
+Leave the field empty to retain the normal image alt text behavior. The Media Library attachment's own alt text is not updated by the plugin.
 
-The source has not yet been inspected or tested in this repository. WordPress and PHP version requirements, security checks and runtime behaviour remain to be verified.
+### Example
 
-## Maintainer
+The same photograph of a person at a desk may be used in two different articles:
 
-[Josiah Chinedu Gerald](https://github.com/josiahking)
+| Post | Featured image alt text |
+| --- | --- |
+| Remote working | Person attending a video call from a home office |
+| Ergonomic workspaces | Adjustable chair and monitor positioned at a workstation |
 
-## License
+Describe the relevant visual content or function rather than stuffing keywords into the alt attribute.
 
-To be confirmed from the original plugin source.
+## Technical implementation
+
+| Component | Responsibility |
+| --- | --- |
+| `featured-image-alt-text.php` | Metadata registration, editor integration, saving, asset loading and frontend filters |
+| `js/block-editor.js` | Native Gutenberg document panel using WordPress plugins, components and data APIs |
+| `js/classic-position.js` | Positions the Classic Editor meta box below Featured Image |
+| `readme.txt` | Original WordPress plugin metadata and changelog |
+
+The post meta key is `_custom_featured_image_alt`. It is registered as a single string exposed through the REST API for the block editor. Classic Editor saves use a nonce, autosave guard, per-post edit capability check and text sanitization.
+
+The frontend hooks are `wp_get_attachment_image_attributes` (checks the current loop post and thumbnail attachment ID) and `post_thumbnail_html` (uses the post ID supplied by WordPress). Both leave existing output unchanged when no non-empty override is found.
+
+## Compatibility and validation
+
+The original version 1.0.0 declares WordPress 5.0+, PHP 7.4+ and "Tested up to: 6.8" in its metadata. These are original declarations, not independently reproduced compatibility results.
+
+During repository preparation, the PHP file passed `php -l` and both JavaScript files passed `node --check`. The original four files were preserved byte-for-byte. WordPress activation, editor persistence, REST permissions and frontend rendering have not yet been tested in a live WordPress installation.
+
+Custom post types also need the appropriate REST/editor and custom-fields support for Gutenberg metadata persistence. Themes rendering images outside standard thumbnail APIs may not apply the override. An explicitly empty decorative-image override is not supported by this version. The original thumbnail HTML replacement uses a regular expression; complex markup and literal replacement characters warrant regression testing.
+
+## License and attribution
+
+GPL-2.0-or-later, as declared in the original plugin source and readme. See [GNU GPL v2](https://www.gnu.org/licenses/gpl-2.0.html).
+
+Portfolio repository maintained by [Josiah Chinedu Gerald](https://github.com/josiahking). Original author metadata and plugin version have been retained.
