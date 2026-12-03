@@ -1,5 +1,5 @@
 === Featured Image Alt Text ===
-Contributors: Josiah Gerald 
+Contributors: josiahking
 Tags: featured image, alt text, accessibility, seo, gutenberg
 Requires at least: 5.0
 Tested up to: 7.1.5
